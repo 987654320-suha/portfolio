@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suhani Shinde — Systems Engineer &amp; AI Researcher</title>
+<meta name="description" content="Suhani Shinde — final-year B.Tech engineer building CogniSphere (patent-pending AI memory OS), NexusMind, YorAI and other production-grade AI systems.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-blobs" id="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+</div>
+<canvas id="network-canvas"></canvas>
+<div id="grain"></div>
+<div class="bubble-layer" id="bubble-layer"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div id="progress-bar"></div>
+
+<!-- dolphin mascot — the cute, unmistakably-Suhani signature touch -->
+<div class="dolphin-bubble" id="dolphin-bubble">Hi, I'm Suhani's mascot — click around, there's a lot to see. 🫧</div>
+<button class="dolphin-mascot" id="dolphin-mascot" aria-label="Say hi to the dolphin">
+  <img src="images/dolphine.png" alt="Dolphin mascot">
+</button>
+
+<!-- ============ NAV ============ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-text">Suhani Shinde</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#work" data-target="work">Work</a></li>
+      <li><a href="#research" data-target="research">Research</a></li>
+      <li><a href="#build-log" data-target="build-log">Build&nbsp;Log</a></li>
+      <li><a href="#recognition" data-target="recognition">Recognition</a></li>
+      <li><a href="#contact" data-target="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#contact" class="btn-ghost">Let's talk</a>
+      <button id="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#work" data-target="work">Work</a>
+  <a href="#research" data-target="research">Research</a>
+  <a href="#build-log" data-target="build-log">Build Log</a>
+  <a href="#recognition" data-target="recognition">Recognition</a>
+  <a href="#contact" data-target="contact">Contact</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <div class="hero-avatar">
+      <img src="images/profile.jpeg" alt="Suhani Shinde">
+    </div>
+    <p class="eyebrow">Final-year B.Tech · SVERI's College of Engineering, Pandharpur</p>
+    <h1 class="hero-title">
+      I build systems that<br>
+      <span class="hero-swap-wrap">learn to <span id="hero-swap" class="hero-swap">remember</span></span>
+    </h1>
+    <p class="hero-sub">
+      Suhani Shinde — a systems engineer who ships full-stack products end to end:
+      architecture, backend, frontend, and everything that breaks in between. My work
+      spans AI retrieval engines, real-time security tooling, agri-tech dashboards, and
+      e-commerce platforms — seven production systems and counting, including one that's
+      now moving through a formal patent filing.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary" data-target="work">View systems I've built <span>→</span></a>
+      <a href="#research" class="btn-outline" data-target="research">Read the research <span>→</span></a>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span></span>Scroll</div>
+</section>
+
+<!-- ============ ABOUT / STATS ============ -->
+<section id="about" class="about">
+  <div class="about-grid">
+    <div class="about-copy">
+      <p class="section-eyebrow">01 — About</p>
+      <h2>Engineer first. <br>Researcher because the engineering demanded it.</h2>
+      <p>
+        I'm a final-year Computer Science &amp; Engineering student who ended up doing research
+        almost by accident — I kept hitting problems in my own systems (retrieval accuracy,
+        query ambiguity, ranking drift) that didn't have off-the-shelf answers, so I built and
+        tested my own. That's how CogniSphere's ACMA and GAMA engines came about, and it's why
+        my work now spans a provisional patent, a Scopus-track paper, and a growing set of
+        shipped products across AI, agri-tech and e-commerce.
+      </p>
+      <p>
+        I care about the unglamorous parts of engineering just as much as the model: reverse
+        proxy configs, auth flows, fallback chains, honest benchmark numbers. If a demo works
+        once, I don't count it — it has to hold up under real use.
+      </p>
+      <div class="about-tags">
+        <span>Full-stack AI systems</span>
+        <span>Hybrid retrieval</span>
+        <span>Applied research</span>
+        <span>Patent-pending inventor</span>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <span class="stat-num" data-count="6">0</span>
+        <span class="stat-label">Novel AI engines shipped inside CogniSphere</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-count="2">0</span>
+        <span class="stat-label">Time DIPEX winner — 2025 &amp; 2026</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-count="1">0</span>
+        <span class="stat-label">Provisional patent filed under the Patents Act, 1970</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-count="7">0</span>
+        <span class="stat-label">Production-grade systems built end-to-end</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK / PROJECTS ============ -->
+<section id="work" class="work">
+  <p class="section-eyebrow center">02 — Selected Work</p>
+  <h2 class="section-title center">Systems, not side-projects</h2>
+  <p class="section-sub center">Each one shipped end-to-end — architecture, backend, frontend, and the failure modes in between.</p>
+
+  <div class="work-subhead">
+    <span class="work-subhead-icon">⚙️</span>
+    <div>
+      <h3>The Engine Room</h3>
+      <p>Full-stack AI &amp; software systems — the flagship, production-grade builds.</p>
+    </div>
+  </div>
+
+  <div class="project-list" id="project-list">
+
+    <!-- CogniSphere -->
+    <article class="project-row featured" data-project="cognisphere">
+      <div class="project-media">
+        <div class="media-glow"></div>
+        <svg class="media-diagram" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="130" width="90" height="40" rx="8" class="diag-node"/>
+          <text x="65" y="154" text-anchor="middle" class="diag-text">Docs</text>
+          <rect x="150" y="60" width="100" height="40" rx="8" class="diag-node accent"/>
+          <text x="200" y="84" text-anchor="middle" class="diag-text">FAISS</text>
+          <rect x="150" y="200" width="100" height="40" rx="8" class="diag-node accent"/>
+          <text x="200" y="224" text-anchor="middle" class="diag-text">BM25</text>
+          <rect x="290" y="130" width="90" height="40" rx="8" class="diag-node highlight"/>
+          <text x="335" y="154" text-anchor="middle" class="diag-text">ACMA</text>
+          <path d="M110 145 L150 90" class="diag-line"/>
+          <path d="M110 155 L150 210" class="diag-line"/>
+          <path d="M250 85 L290 140" class="diag-line"/>
+          <path d="M250 215 L290 155" class="diag-line"/>
+          <circle r="3" class="diag-pulse"><animateMotion dur="2.4s" repeatCount="indefinite" path="M110 145 L150 90 L250 85 L290 140"/></circle>
+          <circle r="3" class="diag-pulse"><animateMotion dur="2.8s" repeatCount="indefinite" path="M110 155 L150 210 L250 215 L290 155"/></circle>
+        </svg>
+      </div>
+      <div class="project-copy">
+        <div class="project-tagrow">
+          <span class="tag tag-status">Patent-pending</span>
+          <span class="tag">Flagship</span>
+        </div>
+        <h3>CogniSphere</h3>
+        <p class="project-role">Personal Cognitive Memory Operating System</p>
+        <p>
+          A locally-running memory OS that ingests your documents and lets you search and
+          chat over them in natural language — no cloud dependency required. Built around a
+          hybrid FAISS + BM25 retrieval pipeline, a three-tier LLM fallback chain
+          (Ollama → Groq → rule-based), and six original AI engines, including
+          <strong>ACMA</strong> (adaptive context-aware re-ranking) and <strong>GAMA</strong>.
+        </p>
+        <ul class="project-facts">
+          <li>Provisional Indian patent filed under the Patents Act, 1970, covering the hybrid retrieval pipeline and ACMA re-ranking algorithm</li>
+          <li>Co-invented with Nishant Nanasaheb Jadhav · faculty guide Rohit S. Pore</li>
+          <li>Research paper in progress, targeting Elsevier Scopus Q1 journals</li>
+        </ul>
+        <div class="stack-row">
+          <span>FastAPI</span><span>SQLite</span><span>FAISS</span><span>BM25</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Ollama</span><span>Groq</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- NexusMind -->
+    <article class="project-row" data-project="nexusmind">
+      <div class="project-media">
+        <div class="media-glow alt"></div>
+        <svg class="media-diagram" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="40" width="110" height="36" rx="8" class="diag-node"/>
+          <text x="95" y="63" text-anchor="middle" class="diag-text">Tasks</text>
+          <rect x="40" y="120" width="110" height="36" rx="8" class="diag-node"/>
+          <text x="95" y="143" text-anchor="middle" class="diag-text">WebSockets</text>
+          <rect x="40" y="200" width="110" height="36" rx="8" class="diag-node"/>
+          <text x="95" y="223" text-anchor="middle" class="diag-text">TF-IDF match</text>
+          <rect x="230" y="120" width="130" height="40" rx="8" class="diag-node highlight"/>
+          <text x="295" y="144" text-anchor="middle" class="diag-text">Assistant Agent</text>
+          <path d="M150 58 L230 130" class="diag-line"/>
+          <path d="M150 138 L230 140" class="diag-line"/>
+          <path d="M150 218 L230 150" class="diag-line"/>
+          <circle r="3" class="diag-pulse"><animateMotion dur="2.6s" repeatCount="indefinite" path="M150 138 L230 140"/></circle>
+        </svg>
+      </div>
+      <div class="project-copy">
+        <div class="project-tagrow"><span class="tag">Full-stack</span><span class="tag">Realtime</span></div>
+        <h3>NexusMind</h3>
+        <p class="project-role">Team task management with an AI reassignment layer</p>
+        <p>
+          Started as a vanilla JS + Vite task tracker, then grew a FastAPI + PostgreSQL + Redis
+          backend with JWT auth, live WebSocket updates, and TF-IDF-based task reassignment
+          matching. An Anthropic-backed assistant agent sits on top to help teams re-route work.
+        </p>
+        <div class="stack-row">
+          <span>Vite</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>JWT</span><span>WebSockets</span><span>Claude API</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- YorAI -->
+    <article class="project-row" data-project="yorai">
+      <div class="project-media">
+        <div class="media-glow"></div>
+        <svg class="media-diagram" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="130" width="100" height="40" rx="8" class="diag-node"/>
+          <text x="80" y="154" text-anchor="middle" class="diag-text">URL Scan</text>
+          <rect x="170" y="70" width="110" height="40" rx="8" class="diag-node accent"/>
+          <text x="225" y="94" text-anchor="middle" class="diag-text">Phase 1: Heuristics</text>
+          <rect x="170" y="190" width="110" height="40" rx="8" class="diag-node accent"/>
+          <text x="225" y="214" text-anchor="middle" class="diag-text">Phase 2: LLM Verify</text>
+          <rect x="320" y="130" width="60" height="40" rx="8" class="diag-node highlight"/>
+          <text x="350" y="154" text-anchor="middle" class="diag-text">Alert</text>
+          <path d="M130 145 L170 90" class="diag-line"/>
+          <path d="M130 155 L170 210" class="diag-line"/>
+          <path d="M280 90 L320 145" class="diag-line"/>
+          <path d="M280 210 L320 155" class="diag-line"/>
+        </svg>
+      </div>
+      <div class="project-copy">
+        <div class="project-tagrow"><span class="tag">Browser extension</span><span class="tag">Security</span></div>
+        <h3>YorAI</h3>
+        <p class="project-role">Browser-native AI security platform</p>
+        <p>
+          A Chrome Manifest V3 extension built on TanStack Start + Firebase that scans URLs in
+          two phases — fast heuristics first, then LLM verification — to catch phishing pages
+          and credential leaks in real time. Ships a provider-abstraction layer so the detection
+          model isn't locked to one vendor.
+        </p>
+        <div class="stack-row">
+          <span>TanStack Start</span><span>Firebase</span><span>Manifest V3</span><span>Chrome Extensions</span><span>LLM routing</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- SUIIS Beauty -->
+    <article class="project-row" data-project="suiis">
+      <div class="project-media">
+        <div class="media-glow alt"></div>
+        <svg class="media-diagram" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="60" width="110" height="36" rx="8" class="diag-node"/>
+          <text x="85" y="83" text-anchor="middle" class="diag-text">Storefront</text>
+          <rect x="30" y="130" width="110" height="36" rx="8" class="diag-node"/>
+          <text x="85" y="153" text-anchor="middle" class="diag-text">Seller Panel</text>
+          <rect x="30" y="200" width="110" height="36" rx="8" class="diag-node"/>
+          <text x="85" y="223" text-anchor="middle" class="diag-text">Loyalty</text>
+          <rect x="230" y="130" width="140" height="40" rx="8" class="diag-node highlight"/>
+          <text x="300" y="154" text-anchor="middle" class="diag-text">BeautyDNA (Vision AI)</text>
+          <path d="M140 78 L230 140" class="diag-line"/>
+          <path d="M140 148 L230 148" class="diag-line"/>
+          <path d="M140 218 L230 158" class="diag-line"/>
+        </svg>
+      </div>
+      <div class="project-copy">
+        <div class="project-tagrow"><span class="tag">E-commerce</span><span class="tag">Computer vision</span></div>
+        <h3>SUIIS Beauty</h3>
+        <p class="project-role">Luxury e-commerce platform with AI skin analysis</p>
+        <p>
+          A full dark-aesthetic beauty marketplace — 32 products across 7 categories, a complete
+          admin panel, seller dashboard, and loyalty rewards system. The standout piece is
+          <strong>BeautyDNA</strong>, a Gemini Vision-powered module that reads real skin photos
+          and wires personalized product recommendations straight into the cart.
+        </p>
+        <div class="stack-row">
+          <span>React</span><span>Vite</span><span>Express</span><span>MongoDB</span><span>Gemini Vision API</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- AgriSense + Pomegranate -->
+    <article class="project-row" data-project="agri">
+      <div class="project-media">
+        <div class="media-glow"></div>
+        <svg class="media-diagram" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="130" width="110" height="40" rx="8" class="diag-node"/>
+          <text x="85" y="154" text-anchor="middle" class="diag-text">Drone Feed</text>
+          <rect x="180" y="60" width="100" height="36" rx="8" class="diag-node accent"/>
+          <text x="230" y="83" text-anchor="middle" class="diag-text">Zone Map</text>
+          <rect x="180" y="130" width="100" height="36" rx="8" class="diag-node accent"/>
+          <text x="230" y="153" text-anchor="middle" class="diag-text">Health Score</text>
+          <rect x="180" y="200" width="100" height="36" rx="8" class="diag-node accent"/>
+          <text x="230" y="223" text-anchor="middle" class="diag-text">Yield Est.</text>
+          <path d="M140 145 L180 78" class="diag-line"/>
+          <path d="M140 150 L180 148" class="diag-line"/>
+          <path d="M140 155 L180 218" class="diag-line"/>
+        </svg>
+      </div>
+      <div class="project-copy">
+        <div class="project-tagrow"><span class="tag">AgriTech</span><span class="tag">Two systems</span></div>
+        <h3>AgriSense AI &amp; Pomegranate Yield Dashboard</h3>
+        <p class="project-role">Smart agriculture tooling for real field decisions</p>
+        <p>
+          AgriSense AI is a Flask-based smart agriculture app that I took from prototype to a
+          working Docker deployment, fixing nginx proxy misconfigurations and dependency gaps
+          along the way. Alongside it, a drone-based pomegranate tree height and yield
+          estimation dashboard simulates analysis across up to 500 plants — zone mapping, health
+          insights, and yield estimation across five interactive tabs.
+        </p>
+        <div class="stack-row">
+          <span>Flask</span><span>Python</span><span>Docker</span><span>Nginx</span><span>Gemini API</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="work-subhead alt">
+    <span class="work-subhead-icon">🧪</span>
+    <div>
+      <h3>The Workshop</h3>
+      <p>Where it started — hardware tinkering, sustainability, and first products. Non-technical in ambition, technical in execution.</p>
+    </div>
+  </div>
+
+  <div class="workshop-grid">
+
+    <article class="workshop-card">
+      <div class="workshop-media"><img src="images/project1.png" alt="Expense Tracker app screens"></div>
+      <div class="workshop-copy">
+        <div class="project-tagrow"><span class="tag">Mobile UI</span></div>
+        <h3>Expense Tracker</h3>
+        <p>A clean, card-based mobile app for tracking income and expenses — balance overview, weekly statistics, and quick-add flows for income and spending.</p>
+      </div>
+    </article>
+
+    <article class="workshop-card">
+      <div class="workshop-media"><img src="images/project2.png" alt="ESP32 automatic pet feeder hardware"></div>
+      <div class="workshop-copy">
+        <div class="project-tagrow"><span class="tag">Hardware / IoT</span></div>
+        <h3>Pet Feeder (ESP32)</h3>
+        <p>An automatic pet feeder built on a NodeMCU/ESP32 board with a servo-driven dispensing mechanism — my first real hardware build, wiring and all.</p>
+      </div>
+    </article>
+
+    <article class="workshop-card">
+      <div class="workshop-media"><img src="images/project3.jpg" alt="Banana fiber bottles and containers"></div>
+      <div class="workshop-copy">
+        <div class="project-tagrow"><span class="tag">Sustainability</span></div>
+        <h3>Banana Fiber Project</h3>
+        <p>Eco-friendly bottles and containers made from banana stem fibers — the project that went on to win DIPEX 2025. Non-technical by nature, but it's where I learned to prototype and present.</p>
+      </div>
+    </article>
+
+    <article class="workshop-card">
+      <div class="workshop-media"><img src="images/project4.png" alt="DocDefender secure document platform UI"></div>
+      <div class="workshop-copy">
+        <div class="project-tagrow"><span class="tag">Security UI</span></div>
+        <h3>DocDefender</h3>
+        <p>A secure document storage concept with encrypted uploads and legal/illegal document detection flows — an early pass at the security thinking that later shaped YorAI.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section id="research" class="research">
+  <p class="section-eyebrow center">03 — Research &amp; IP</p>
+  <h2 class="section-title center">From working code to filed IP</h2>
+  <p class="section-sub center">CogniSphere isn't just a project — it's moving through the same pipeline a real invention does.</p>
+
+  <div class="pipeline">
+    <div class="pipeline-track"></div>
+
+    <div class="pipeline-step done">
+      <div class="pipeline-dot"></div>
+      <div class="pipeline-card">
+        <span class="pipeline-status">Complete</span>
+        <h3>System built &amp; validated</h3>
+        <p>Hybrid retrieval pipeline, three-tier LLM fallback chain, and six original engines (including ACMA and GAMA) implemented and running end-to-end.</p>
+      </div>
+    </div>
+
+    <div class="pipeline-step done">
+      <div class="pipeline-dot"></div>
+      <div class="pipeline-card">
+        <span class="pipeline-status">Complete</span>
+        <h3>Provisional patent drafted</h3>
+        <p>Professionally formatted provisional application filed under the Patents Act, 1970, covering the hybrid retrieval pipeline and the ACMA re-ranking algorithm. Co-invented with Nishant Nanasaheb Jadhav.</p>
+      </div>
+    </div>
+
+    <div class="pipeline-step active">
+      <div class="pipeline-dot"></div>
+      <div class="pipeline-card">
+        <span class="pipeline-status">In progress</span>
+        <h3>Prior-art &amp; verification</h3>
+        <p>Running a formal prior-art / novelty search and confirming co-inventor details ahead of official filing.</p>
+      </div>
+    </div>
+
+    <div class="pipeline-step active">
+      <div class="pipeline-dot"></div>
+      <div class="pipeline-card">
+        <span class="pipeline-status">In progress</span>
+        <h3>Scopus Q1 manuscript</h3>
+        <p>Paper structurally complete; finishing experiment results, system screenshots, and the dynamic query-type weighting feature described in the manuscript. Target: Elsevier Scopus Q1 journals. Faculty guide: Rohit S. Pore.</p>
+      </div>
+    </div>
+
+    <div class="pipeline-step upcoming">
+      <div class="pipeline-dot"></div>
+      <div class="pipeline-card">
+        <span class="pipeline-status">Next</span>
+        <h3>Official filing &amp; submission</h3>
+        <p>Complete the patent office filing and submit the manuscript for peer review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="skills">
+  <p class="section-eyebrow center">04 — Toolkit</p>
+  <h2 class="section-title center">What I reach for</h2>
+  <div class="skills-grid">
+    <div class="skills-box">
+      <h3>AI &amp; Retrieval</h3>
+      <ul><li>Hybrid search (FAISS + BM25)</li><li>LLM fallback chains &amp; routing</li><li>Prompt &amp; agent design</li><li>Vision models (Gemini)</li></ul>
+    </div>
+    <div class="skills-box">
+      <h3>Backend</h3>
+      <ul><li>FastAPI &amp; Flask</li><li>PostgreSQL, SQLite, Redis</li><li>JWT auth &amp; WebSockets</li><li>Docker &amp; nginx</li></ul>
+    </div>
+    <div class="skills-box">
+      <h3>Frontend</h3>
+      <ul><li>Next.js &amp; React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vanilla JS / Vite</li></ul>
+    </div>
+    <div class="skills-box">
+      <h3>Engineering practice</h3>
+      <ul><li>System architecture</li><li>Research methodology</li><li>Patent drafting</li><li>Git &amp; CI workflows</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILD LOG / TIMELINE ============ -->
+<section id="build-log" class="build-log">
+  <p class="section-eyebrow center">05 — Build Log</p>
+  <h2 class="section-title center">How this all happened, in order</h2>
+  <div class="timeline">
+    <div class="timeline-line"></div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Long-term background</div>
+      <div class="timeline-card">
+        <h3>SUIIS Beauty</h3>
+        <p>Built a full luxury e-commerce platform solo — storefront, admin panel, seller dashboard, loyalty system, and the BeautyDNA AI skin-analysis module.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Earlier work</div>
+      <div class="timeline-card">
+        <h3>AgriSense AI &amp; the pomegranate dashboard</h3>
+        <p>Shipped and debugged a smart-agriculture app end to end, then built a five-tab drone-analysis dashboard for pomegranate yield estimation.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Recent months</div>
+      <div class="timeline-card">
+        <h3>CogniSphere, NexusMind &amp; YorAI</h3>
+        <p>Went deep on CogniSphere across its full lifecycle — architecture, accuracy fixes, frontend, patent prep, and paper drafting — while also shipping NexusMind's realtime backend and YorAI's browser-native scanner.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Right now</div>
+      <div class="timeline-card">
+        <h3>Prior-art search + Scopus submission</h3>
+        <p>Closing the loop on CogniSphere: verifying novelty ahead of official patent filing, and finishing the experiment results for the Q1 manuscript.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOGNITION / ACHIEVEMENTS ============ -->
+<section id="recognition" class="recognition">
+  <p class="section-eyebrow center">06 — Recognition</p>
+  <h2 class="section-title center">Outside the IDE</h2>
+
+  <div class="work-subhead">
+    <span class="work-subhead-icon">🚀</span>
+    <div>
+      <h3>Innovation &amp; Competitions</h3>
+      <p>Where the engineering work got judged, ranked, and awarded.</p>
+    </div>
+  </div>
+
+  <div class="achievements-container">
+    <div class="achievement-card highlight-card">
+      <div class="achievement-icon">🏆</div>
+      <span class="achievement-badge">2025</span>
+      <h3>DIPEX Winner — 2025</h3>
+      <p>Won the District Innovation Project Exhibition presenting the banana fiber sustainability project.</p>
+    </div>
+    <div class="achievement-card highlight-card">
+      <div class="achievement-icon">🏆</div>
+      <span class="achievement-badge">2026</span>
+      <h3>DIPEX Winner — 2026</h3>
+      <p>Won DIPEX again the following year — back-to-back recognition for original, engineering-driven project work.</p>
+    </div>
+  </div>
+
+  <div class="work-subhead alt">
+    <span class="work-subhead-icon">🎭</span>
+    <div>
+      <h3>Co-Curricular Track</h3>
+      <p>The parts of the resume that never touch a keyboard.</p>
+    </div>
+  </div>
+
+  <div class="achievements-container three-col">
+    <div class="achievement-card">
+      <div class="achievement-icon">📖</div>
+      <h3>Book Presentation Winner</h3>
+      <p>Won the presentation competition for "Be the Hands and Feet."</p>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🥇</div>
+      <h3>State-level Kurash Gold Medalist</h3>
+      <p>Won gold at the state level at age 15.</p>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">💃</div>
+      <h3>Kathak — 3 Levels Cleared</h3>
+      <p>Completed three formal levels of classical Kathak training.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="contact-inner">
+    <p class="section-eyebrow center">07 — Contact</p>
+    <h2 class="section-title center">Building something worth talking about?</h2>
+    <p class="section-sub center">Whether it's research collaboration, an internship, or a system you want built properly — I'd like to hear about it.</p>
+
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:suhanisshinde111@gmail.com">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">suhanisshinde111@gmail.com</span>
+      </a>
+      <a class="contact-item" href="https://wa.me/919028239890">
+        <span class="contact-label">Phone / WhatsApp</span>
+        <span class="contact-value">+91 90282 39890</span>
+      </a>
+      <a class="contact-item" href="https://github.com/987654320-suha" target="_blank" rel="noopener">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value">@987654320-suha</span>
+      </a>
+      <a class="contact-item" href="https://www.linkedin.com/in/suhani-shinde-0197662ab/" target="_blank" rel="noopener">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">suhani-shinde</span>
+      </a>
+      <a class="contact-item" href="https://instagram.com/suha_s__1812" target="_blank" rel="noopener">
+        <span class="contact-label">Instagram</span>
+        <span class="contact-value">@suha_s__1812</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Suhani Shinde. Built from scratch, shipped by hand.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
